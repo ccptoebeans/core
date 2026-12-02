@@ -36,6 +36,7 @@ include(cmake/CcpTargetConfigurations.cmake)
 include(cmake/CcpDocsGenerator.cmake)
 include(cmake/CcpPackageConfigHelpers.cmake)
 include(cmake/CcpBuildConfigurations.cmake)
+include(cmake/CcpVersionInfo.cmake)
 
 option(WITH_MEMORY_TRACKING "Enable tracking of memory allocations." ON)
 
@@ -80,6 +81,8 @@ generate_export_header(CcpCore
     EXPORT_MACRO_NAME CARBON_CORE_API
 )
 
+ccp_add_version_header(CcpCore NAME core)
+
 set(PUBLIC_HEADER_FILES
         include/CachedAllocator.h
         include/CcpAssert.h
@@ -111,6 +114,7 @@ set(PUBLIC_HEADER_FILES
         include/TrackableContainer.h
         include/CcpLog.h
         ${CMAKE_CURRENT_BINARY_DIR}/carbon_core_export.h
+        ${CARBON_CORE_VERSION_HEADER}
 )
 target_sources(CcpCore PRIVATE ${PUBLIC_HEADER_FILES})
 
